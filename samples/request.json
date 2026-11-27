@@ -1,0 +1,231 @@
+{
+  "budget": 18,
+  "scale": {
+    "budget": 65536,
+    "input_shape": [
+      512,
+      512
+    ],
+    "tiles": [
+      16,
+      8
+    ],
+    "dtype": "<i2",
+    "swap_offsets": [
+      0,
+      524288
+    ],
+    "strides": [
+      1024,
+      2
+    ]
+  },
+  "views": {
+    "A": {
+      "shape": [
+        3,
+        5
+      ],
+      "base": 8,
+      "strides": [
+        10,
+        -2
+      ],
+      "dtype": "<i2"
+    },
+    "B": {
+      "shape": [
+        3,
+        5
+      ],
+      "base": 40,
+      "strides": [
+        10,
+        2
+      ],
+      "dtype": "<i2"
+    },
+    "C": {
+      "shape": [
+        2,
+        4
+      ],
+      "base": 83,
+      "strides": [
+        0,
+        1
+      ],
+      "dtype": "u1"
+    },
+    "restore": {
+      "shape": [
+        3,
+        5
+      ],
+      "base": 165,
+      "strides": [
+        16,
+        2
+      ],
+      "dtype": "<i2"
+    }
+  },
+  "layouts": {
+    "old_left": {
+      "base": 0,
+      "shape": [
+        3,
+        5
+      ],
+      "tile": [
+        2,
+        3
+      ],
+      "dtype": "<i2",
+      "pad": -3
+    },
+    "old_right": {
+      "base": 40,
+      "shape": [
+        3,
+        5
+      ],
+      "tile": [
+        2,
+        3
+      ],
+      "dtype": "<i2",
+      "pad": -3
+    }
+  },
+  "transfers": [
+    {
+      "view": "A",
+      "layout": "to_right",
+      "order": [
+        1,
+        0
+      ],
+      "tile": [
+        2,
+        3
+      ],
+      "base": 40,
+      "pad": -3,
+      "allow": [
+        [
+          40,
+          76
+        ]
+      ]
+    },
+    {
+      "view": "B",
+      "layout": "to_left",
+      "order": [
+        1,
+        0
+      ],
+      "tile": [
+        2,
+        3
+      ],
+      "base": 0,
+      "pad": -3,
+      "allow": [
+        [
+          0,
+          36
+        ]
+      ]
+    },
+    {
+      "view": "C",
+      "layout": "other",
+      "order": [
+        1,
+        0
+      ],
+      "tile": [
+        2,
+        2
+      ],
+      "base": 112,
+      "pad": 255,
+      "allow": [
+        [
+          112,
+          120
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "op": "borrow",
+      "layout": "old_right",
+      "tile": 0,
+      "id": "reader-0"
+    },
+    {
+      "op": "exchange",
+      "group": "swap",
+      "transfers": [
+        0,
+        1
+      ]
+    },
+    {
+      "op": "exchange",
+      "group": "separate",
+      "transfers": [
+        2
+      ]
+    },
+    {
+      "op": "release",
+      "id": "reader-0"
+    },
+    {
+      "op": "exchange",
+      "group": "swap",
+      "transfers": [
+        0,
+        1
+      ]
+    },
+    {
+      "op": "borrow",
+      "layout": "to_left",
+      "tile": 2,
+      "id": "reader-2"
+    },
+    {
+      "op": "exchange",
+      "group": "swap",
+      "transfers": [
+        0,
+        1
+      ]
+    },
+    {
+      "op": "inverse",
+      "layout": "to_right",
+      "view": "restore",
+      "allow": [
+        [
+          165,
+          175
+        ],
+        [
+          181,
+          191
+        ],
+        [
+          197,
+          207
+        ]
+      ]
+    }
+  ]
+}
