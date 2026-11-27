@@ -96,6 +96,19 @@
       ],
       "dtype": "<i2",
       "pad": -3
+    },
+    "old_gap": {
+      "base": 175,
+      "shape": [
+        1,
+        6
+      ],
+      "tile": [
+        1,
+        6
+      ],
+      "dtype": "u1",
+      "pad": 0
     }
   },
   "transfers": [
@@ -207,6 +220,12 @@
         0,
         1
       ]
+    },
+    {
+      "op": "borrow",
+      "layout": "old_gap",
+      "tile": 0,
+      "id": "gap-reader"
     },
     {
       "op": "inverse",
